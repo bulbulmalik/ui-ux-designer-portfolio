@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800">
+  <defs>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <rect width="40" height="40" fill="#3a221f" />
+      <path d="M40 0 L0 0 0 40" fill="none" stroke="#6b4742" stroke-width="1" />
+    </pattern>
+    <linearGradient id="g" x1="0" x2="1">
+      <stop offset="0" stop-color="#6b4742" stop-opacity="0.7" />
+      <stop offset="1" stop-color="#3a221f" stop-opacity="0.9" />
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="800" fill="url(#grid)" />
+  <rect x="60" y="60" width="1080" height="680" rx="20" fill="url(#g)" opacity="0.6" />
+  <g transform="translate(120,120)">
+    <text x="0" y="60" font-family="Georgia, serif" font-size="56" fill="#f5eede">About Me</text>
+    <text x="0" y="120" font-family="sans-serif" font-size="20" fill="#d4a574">Prefinal year engineering student — UI/UX Designer</text>
+    <rect x="0" y="160" width="400" height="520" rx="12" fill="#2b1616" opacity="0.6" />
+    <g transform="translate(460,200)">
+      <circle cx="120" cy="120" r="110" fill="#fdeedc" opacity="0.07" />
+      <text x="0" y="20" font-family="sans-serif" font-size="20" fill="#f5eede">i build</text>
+      <text x="0" y="52" font-family="sans-serif" font-size="20" fill="#f5eede">intelligent</text>
+      <text x="0" y="84" font-family="sans-serif" font-size="20" fill="#f5eede">systems</text>
+    </g>
+  </g>
+</svg>

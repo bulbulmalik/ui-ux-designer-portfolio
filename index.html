@@ -1,0 +1,1295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bulbul Malik - UI/UX Designer & Digital Artist</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
+            background: #1a0f0f;
+            color: #f5f1e8;
+            line-height: 1.6;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Navigation */
+        nav {
+            background: rgba(61, 30, 39, 0.95);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            border-bottom: 1px solid rgba(212, 165, 116, 0.1);
+            padding: 0 2rem;
+        }
+
+        nav .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 80px;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #f5f1e8 0%, #d4a574 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -1px;
+        }
+
+        nav .menu {
+            display: flex;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        nav a {
+            color: #d4a574;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #f5f1e8;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #d4a574 0%, #c4956d 100%);
+            color: #1a0f0f;
+            border: none;
+            padding: 12px 28px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.3s, opacity 0.3s;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: #d4a574;
+            border: 2px solid rgba(212, 165, 116, 0.3);
+            padding: 14px 30px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-secondary:hover {
+            border-color: #d4a574;
+            background: rgba(212, 165, 116, 0.1);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, rgba(61, 30, 39, 0.6) 0%, rgba(30, 15, 15, 0.8) 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            padding: 0 2rem;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: linear-gradient(0deg, rgba(212, 165, 116, 0.02) 1px, transparent 1px), linear-gradient(90deg, rgba(212, 165, 116, 0.02) 1px, transparent 1px);
+            background-size: 50px 50px;
+            opacity: 0.3;
+        }
+
+        .hero .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            width: 100%;
+            position: relative;
+            z-index: 10;
+        }
+
+        .hero-content h1 {
+            font-size: 64px;
+            font-weight: 700;
+            color: #f5f1e8;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+            letter-spacing: -2px;
+            animation: slideIn 0.8s ease-out;
+        }
+
+        .hero-content h1 .highlight {
+            color: #d4a574;
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(212, 165, 116, 0.1);
+            border: 1px solid rgba(212, 165, 116, 0.3);
+            border-radius: 50px;
+            padding: 8px 16px;
+            margin-bottom: 2rem;
+            font-size: 12px;
+            font-weight: 600;
+            color: #d4a574;
+            letter-spacing: 1px;
+            animation: slideIn 0.6s ease-out;
+        }
+
+        .hero-content p {
+            font-size: 18px;
+            color: #b8b0a0;
+            line-height: 1.8;
+            margin-bottom: 2rem;
+            max-width: 500px;
+            animation: slideIn 1s ease-out;
+        }
+
+        .skills {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+            animation: slideIn 1.2s ease-out;
+        }
+
+        .skill-tag {
+            background: rgba(212, 165, 116, 0.1);
+            border: 1px solid rgba(212, 165, 116, 0.2);
+            color: #d4a574;
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            animation: slideIn 1.4s ease-out;
+        }
+
+        .hero-buttons button {
+            font-family: inherit;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 4rem;
+            animation: slideIn 1.6s ease-out;
+        }
+
+        .stat {
+            text-align: left;
+        }
+
+        .stat-number {
+            font-size: 32px;
+            font-weight: 700;
+            color: #d4a574;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 13px;
+            color: #8b8078;
+            font-weight: 500;
+        }
+
+        .hero-visual {
+            position: relative;
+            width: 100%;
+            max-width: 560px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: slideIn 0.8s ease-out 0.3s both;
+        }
+
+        .hero-card {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(212, 165, 116, 0.15) 0%, rgba(212, 165, 116, 0.05) 100%);
+            border-radius: 20px;
+            border: 1px solid rgba(212, 165, 116, 0.2);
+            backdrop-filter: blur(10px);
+            transform: perspective(1000px) rotateX(5deg) rotateY(-5deg);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+            padding: 3rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        /* About image inside hero card */
+        .hero-card.about {
+            /* make the about card flow normally and fit its image */
+            position: relative;
+            padding: 0;
+            overflow: hidden;
+            width: 100%;
+            max-width: 520px;
+            height: auto;
+            transform: none;
+            box-shadow: 0 24px 60px rgba(0,0,0,0.6);
+        }
+
+        .about-image {
+            width: 100%;
+            height: auto;
+            object-fit: cover;
+            display: block;
+            border-radius: 20px;
+        }
+
+        .hero-card-icon {
+            font-size: 48px;
+            margin-bottom: 1.5rem;
+            opacity: 0.8;
+        }
+
+        .hero-card-title {
+            color: #d4a574;
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+        }
+
+        .hero-card-text {
+            color: #b8b0a0;
+            font-size: 16px;
+            line-height: 1.6;
+        }
+
+        /* Work Section */
+        .work {
+            background: #0a0505;
+            padding: 6rem 2rem;
+            border-top: 1px solid rgba(212, 165, 116, 0.1);
+        }
+
+        .work .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            margin-bottom: 4rem;
+        }
+
+        .section-header h2 {
+            font-size: 48px;
+            font-weight: 700;
+            color: #f5f1e8;
+            margin-bottom: 1rem;
+            letter-spacing: -1px;
+        }
+
+        .section-header p {
+            font-size: 16px;
+            color: #8b8078;
+            max-width: 500px;
+        }
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+        }
+
+        .portfolio-card {
+            background: linear-gradient(135deg, rgba(212, 165, 116, 0.1) 0%, rgba(212, 165, 116, 0.05) 100%);
+            border-radius: 16px;
+            border: 1px solid rgba(212, 165, 116, 0.2);
+            overflow: hidden;
+            transition: all 0.4s;
+            cursor: pointer;
+        }
+
+        .portfolio-card:hover {
+            border-color: rgba(212, 165, 116, 0.5);
+            transform: translateY(-8px);
+        }
+
+        .portfolio-image {
+            height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            border-radius: 24px;
+        }
+
+        .portfolio-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .portfolio-image-badge {
+            position: absolute;
+            left: 1.5rem;
+            bottom: 1.5rem;
+            background: rgba(26, 15, 15, 0.85);
+            color: #f5f1e8;
+            padding: 0.65rem 1rem;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.8px;
+            border: 1px solid rgba(212, 165, 116, 0.25);
+        }
+
+        .portfolio-image::before {
+            content: '';
+            position: absolute;
+            width: 200px;
+            height: 200px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .portfolio-content {
+            padding: 2rem;
+        }
+
+        .portfolio-content h3 {
+            font-size: 20px;
+            font-weight: 700;
+            color: #f5f1e8;
+            margin-bottom: 0.5rem;
+        }
+
+        .portfolio-content p {
+            font-size: 14px;
+            color: #8b8078;
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .tags {
+            display: flex;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        .tag {
+            font-size: 12px;
+            color: #d4a574;
+            background: rgba(212, 165, 116, 0.1);
+            padding: 4px 12px;
+            border-radius: 4px;
+            border: 1px solid rgba(212, 165, 116, 0.2);
+        }
+
+        .donut-gradient {
+            background: linear-gradient(135deg, #e85d8f 0%, #f5b74d 50%, #85d65f 100%);
+        }
+
+        .skincare-gradient {
+            background: linear-gradient(135deg, #ff6b9d 0%, #ffa500 50%, #4ecdc4 100%);
+        }
+
+        .agent-gradient {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: #d4a574;
+        }
+
+        .ml-gradient {
+            background: linear-gradient(135deg, #f5f1e8 0%, #d4a574 100%);
+            color: #1a0f0f;
+        }
+
+        /* Services Section */
+        .services {
+            background: linear-gradient(135deg, rgba(61, 30, 39, 0.6) 0%, rgba(30, 15, 15, 0.8) 100%);
+            padding: 6rem 2rem;
+            border-top: 1px solid rgba(212, 165, 116, 0.1);
+        }
+
+        .services .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: rgba(212, 165, 116, 0.05);
+            border: 1px solid rgba(212, 165, 116, 0.2);
+            border-radius: 12px;
+            padding: 2rem;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .service-card:hover {
+            border-color: rgba(212, 165, 116, 0.5);
+            background: rgba(212, 165, 116, 0.1);
+            transform: translateY(-4px);
+        }
+
+        .service-icon {
+            font-size: 32px;
+            margin-bottom: 1rem;
+        }
+
+        .service-card h3 {
+            font-size: 16px;
+            font-weight: 700;
+            color: #f5f1e8;
+            margin-bottom: 0.75rem;
+        }
+
+        .service-card p {
+            font-size: 13px;
+            color: #8b8078;
+            line-height: 1.6;
+        }
+
+        /* CTA Section */
+        .cta {
+            background: linear-gradient(135deg, #d4a574 0%, #c4956d 100%);
+            padding: 6rem 2rem;
+            border-top: 1px solid rgba(212, 165, 116, 0.1);
+            text-align: center;
+        }
+
+        .cta .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .cta h2 {
+            font-size: 48px;
+            font-weight: 700;
+            color: #1a0f0f;
+            margin-bottom: 1.5rem;
+            letter-spacing: -1px;
+        }
+
+        .cta p {
+            font-size: 18px;
+            color: rgba(26, 15, 15, 0.8);
+            margin-bottom: 3rem;
+            max-width: 600px;
+            line-height: 1.6;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-dark {
+            background: #1a0f0f;
+            color: #d4a574;
+            border: none;
+            padding: 16px 40px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-dark:hover {
+            transform: translateY(-3px);
+        }
+
+        .btn-outline-dark {
+            background: transparent;
+            color: #1a0f0f;
+            border: 2px solid #1a0f0f;
+            padding: 14px 38px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-outline-dark:hover {
+            background: rgba(26, 15, 15, 0.1);
+        }
+
+        /* Footer */
+        footer {
+            background: #0a0505;
+            border: 1px solid rgba(212, 165, 116, 0.1);
+            padding: 3rem 2rem;
+        }
+
+        footer .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-col h4 {
+            font-size: 14px;
+            font-weight: 700;
+            color: #d4a574;
+            margin-bottom: 1rem;
+        }
+
+        .footer-col p {
+            font-size: 13px;
+            color: #8b8078;
+            line-height: 1.6;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-col a {
+            font-size: 13px;
+            color: #8b8078;
+            text-decoration: none;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .footer-col a:hover {
+            color: #d4a574;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(212, 165, 116, 0.1);
+            padding-top: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .footer-bottom p {
+            font-size: 13px;
+            color: #8b8078;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 2rem;
+        }
+
+        .footer-links a {
+            font-size: 13px;
+            color: #8b8078;
+            text-decoration: none;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: #d4a574;
+        }
+
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            background: rgba(7, 4, 4, 0.9);
+            z-index: 120;
+            padding: 1.5rem;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal-content {
+            width: min(100%, 1040px);
+            max-height: min(95vh, 800px);
+            background: rgba(18, 10, 10, 0.96);
+            border: 1px solid rgba(212, 165, 116, 0.18);
+            border-radius: 28px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 40px 120px rgba(0, 0, 0, 0.55);
+        }
+
+        .modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            padding: 1.5rem 1.75rem;
+            border-bottom: 1px solid rgba(212, 165, 116, 0.12);
+        }
+
+        .modal-header h3 {
+            margin-bottom: 0.4rem;
+            font-size: 22px;
+            letter-spacing: -0.5px;
+        }
+
+        .modal-header p {
+            font-size: 14px;
+            color: #b8b0a0;
+        }
+
+        .modal-close {
+            background: transparent;
+            border: none;
+            color: #f5f1e8;
+            font-size: 24px;
+            cursor: pointer;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            transition: background 0.2s;
+        }
+
+        .modal-close:hover {
+            background: rgba(212, 165, 116, 0.12);
+        }
+
+        .modal-main {
+            flex: 1;
+            display: flex;
+            flex-direction: row;
+            overflow: hidden;
+            background: #120a0a;
+        }
+
+        .media-viewer {
+            flex: 1.6;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #100808;
+            position: relative;
+            min-height: 420px;
+        }
+
+        .gallery-media,
+        .gallery-video {
+            max-width: 100%;
+            max-height: 100%;
+            border-radius: 0;
+        }
+
+        .gallery-video {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            background: black;
+        }
+
+        .gallery-thumbs {
+            display: flex;
+            flex-direction: column;
+            gap: 0.85rem;
+            padding: 1rem;
+            background: rgba(17, 8, 8, 0.92);
+            overflow-y: auto;
+            width: 220px;
+            flex: 0 0 220px;
+        }
+
+        .gallery-thumb {
+            width: 100%;
+            height: 84px;
+            border-radius: 16px;
+            border: 2px solid transparent;
+            overflow: hidden;
+            cursor: pointer;
+            flex: none;
+            transition: border-color 0.2s, transform 0.2s;
+            position: relative;
+            background: #1d0d0d;
+        }
+
+        .gallery-thumb.active,
+        .gallery-thumb:hover {
+            border-color: #d4a574;
+            transform: translateY(-2px);
+        }
+
+        .gallery-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .gallery-thumb span {
+            position: absolute;
+            inset: 0;
+            display: none;
+        }
+
+        .gallery-thumb.video::after {
+            content: '▶';
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: rgba(245, 241, 232, 0.9);
+            pointer-events: none;
+        }
+
+        @media (max-width: 768px) {
+            .modal-content {
+                max-height: 90vh;
+            }
+
+            .gallery-thumb {
+                width: 90px;
+                min-width: 90px;
+                height: 64px;
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero .container {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-content h1 {
+                font-size: 40px;
+            }
+
+            .portfolio-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .services-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .nav .menu {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="container">
+            <div class="logo">BULBUL</div>
+            <div class="menu">
+                <a href="#work">Work</a>
+                <a href="#about">About</a>
+                <a href="#services">Services</a>
+                <a href="#contact">Contact</a>
+                <button class="btn-primary">Let's Work</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="badge">✨ UI/UX DESIGNER & DIGITAL ARTIST</div>
+                <h1>I build <span class="highlight">intelligent</span> design systems</h1>
+                <p>Prefinal year engineering student. I design conversational agents for small businesses, create trending product visuals, and build modern web experiences. From Canva to code—I make machines beautiful.</p>
+                
+                <div class="skills">
+                    <div class="skill-tag">AI Agents</div>
+                    <div class="skill-tag">Product Design</div>
+                    <div class="skill-tag">3D Viz</div>
+                    <div class="skill-tag">Web Design</div>
+                </div>
+
+                <div class="hero-buttons">
+                    <button class="btn-primary">View My Work →</button>
+                    <button class="btn-secondary">Let's Connect</button>
+                </div>
+
+                <div class="stats">
+                    <div class="stat">
+                        <div class="stat-number">6+</div>
+                        <div class="stat-label">Design Projects</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">2</div>
+                        <div class="stat-label">Live Websites</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-number">∞</div>
+                        <div class="stat-label">Creativity</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-visual">
+                <div class="hero-card about" id="about">
+                    <img src="About Me (1).png" alt="About Me" class="about-image">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Work Section -->
+    <section class="work" id="work">
+        <div class="container">
+            <div class="section-header">
+                <h2>Featured Work</h2>
+                <p>A curated selection of my most impactful design work—from viral social media designs to production websites.</p>
+            </div>
+
+            <div class="portfolio-grid">
+                <!-- Donut Design -->
+                <div class="portfolio-card" data-gallery="donut" role="button" aria-label="Open Donut Design Series gallery">
+                        <div class="portfolio-image donut-gradient">
+                        <img src="MacBook Pro 16_ - 1.png" alt="Donut Design Series preview" class="portfolio-thumb">
+                        <div class="portfolio-image-badge">Proof of work</div>
+                    </div>
+                    <div class="portfolio-content">
+                        <h3>Donut Design Series</h3>
+                        <p>5 trending 3D product designs with vibrant color palettes. Each variant showcases different flavor profiles with stunning visual hierarchy.</p>
+                        <div class="tags">
+                            <span class="tag">3D Design</span>
+                            <span class="tag">Social Media</span>
+                            <span class="tag">Trending</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- DOT & KEY -->
+                <div class="portfolio-card" data-gallery="dotkey" role="button" aria-label="Open DOT & KEY gallery">
+                    <div class="portfolio-image skincare-gradient">
+                        <img src="iPhone 17 - 1.png" alt="DOT & KEY preview" class="portfolio-thumb">
+                        <div class="portfolio-image-badge">Proof of work</div>
+                    </div>
+                    <div class="portfolio-content">
+                        <h3>DOT & KEY Skincare</h3>
+                        <p>6 professional product designs for a leading beauty brand. Premium photography styling with ingredient visuals and benefits hierarchy.</p>
+                        <div class="tags">
+                            <span class="tag">Commercial</span>
+                            <span class="tag">Beauty</span>
+                            <span class="tag">Professional</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- AGENT FLOW -->
+                <div class="portfolio-card" data-gallery="agentflow" role="button" aria-label="Open Agent Flow gallery">
+                    <div class="portfolio-image agent-gradient">
+                        <img src="Screenshot 2026-06-17 204126.png" alt="Agent Flow preview" class="portfolio-thumb">
+                        <div class="portfolio-image-badge">Proof of work</div>
+                    </div>
+                    <div class="portfolio-content">
+                        <h3>AGENT FLOW Website</h3>
+                        <p>Dark-themed SaaS landing page with AI agent UI and a live demo link. Open the gallery to browse screenshot assets and preview the site.</p>
+                        <div class="tags">
+                            <span class="tag">Web Design</span>
+                            <span class="tag">SaaS</span>
+                            <span class="tag">Interactive</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- AI/ML Portfolio -->
+                <div class="portfolio-card" data-gallery="aiml" role="button" aria-label="Open AI/ML Portfolio gallery">
+                    <div class="portfolio-image ml-gradient">
+                        <img src="Screenshot 2026-06-18 081207.png" alt="AI/ML Portfolio preview" class="portfolio-thumb">
+                        <div class="portfolio-image-badge">Proof of work</div>
+                    </div>
+                    <div class="portfolio-content">
+                        <h3>AI/ML Portfolio</h3>
+                        <p>Clean, minimalist portfolio website showcasing technical projects. Includes screenshot assets and a live demo link for the full product experience.</p>
+                        <div class="tags">
+                            <span class="tag">Web Design</span>
+                            <span class="tag">Portfolio</span>
+                            <span class="tag">Minimalist</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="modal-overlay" id="galleryModal" aria-hidden="true">
+        <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="galleryTitle">
+            <div class="modal-header">
+                <div>
+                    <h3 id="galleryTitle">Donut Design Series</h3>
+                    <p>Browse five MacBook mockups and the one proof video side by side.</p>
+                    <a id="galleryLink" href="#" target="_blank" rel="noopener" class="btn-secondary" style="margin-top:0.75rem; display:inline-flex;">View Live Demo</a>
+                </div>
+                <button class="modal-close" id="galleryClose" aria-label="Close gallery">✕</button>
+            </div>
+            <div class="modal-main">
+                <div class="media-viewer" id="galleryViewer"></div>
+                <div class="gallery-thumbs" id="galleryThumbs" aria-label="Gallery thumbnails"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <div class="container">
+            <div class="section-header">
+                <h2>What I Offer</h2>
+                <p>End-to-end design services tailored to your brand and business goals.</p>
+            </div>
+
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">🎨</div>
+                    <h3>Product Design</h3>
+                    <p>High-fidelity product mockups, 3D visualization, and commercial-grade design work.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🌐</div>
+                    <h3>Web & UI Design</h3>
+                    <p>Website design, landing pages, user interfaces. Conversion-focused and aesthetically stunning.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">✨</div>
+                    <h3>Brand Design</h3>
+                    <p>Complete brand identity, visual systems, color palettes, and design guidelines.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🎬</div>
+                    <h3>Motion & Animation</h3>
+                    <p>Transitions, animations, interactive elements. Making designs come alive.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta" id="contact">
+        <div class="container">
+            <h2>Ready to Create Something Extraordinary?</h2>
+            <p>Whether you need a stunning website, product design, or complete brand identity—let's build something that stands out. I'm available for freelance projects and full-time opportunities.</p>
+            <div class="cta-buttons">
+                <button class="btn-dark">Get in Touch</button>
+                <button class="btn-outline-dark">View Live Sites</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="logo" style="margin-bottom: 1rem;">BULBUL</div>
+                    <p>UI/UX Designer & Digital Artist crafting beautiful, functional designs.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Work</h4>
+                    <ul>
+                        <li><a href="#work">Portfolio</a></li>
+                        <li><a href="#work">Case Studies</a></li>
+                        <li><a href="#work">Live Demo</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Connect</h4>
+                    <ul>
+                        <li><a href="#">LinkedIn</a></li>
+                        <li><a href="#">Twitter</a></li>
+                        <li><a href="#">Email</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Projects</h4>
+                    <ul>
+                        <li><a href="#">AGENT FLOW</a></li>
+                        <li><a href="#">AI/ML Portfolio</a></li>
+                        <li><a href="#">Design Work</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>© 2026 Bulbul Malik. All rights reserved. Built with creativity and code.</p>
+                <div class="footer-links">
+                    <a href="#">Privacy</a>
+                    <a href="#">Terms</a>
+                    <a href="#">Sitemap</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling for nav links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+
+        // Add animation to portfolio cards on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animation = 'slideIn 0.6s ease-out forwards';
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.portfolio-card, .service-card').forEach(el => {
+            observer.observe(el);
+        });
+
+        const galleries = {
+            donut: {
+                title: 'Donut Design Series',
+                subtitle: 'Browse five MacBook mockups and the proof video side by side.',
+                items: [
+                    { type: 'image', src: 'MacBook Pro 16_ - 1.png', alt: 'Donut design mockup 1' },
+                    { type: 'image', src: 'MacBook Pro 16_ - 2.png', alt: 'Donut design mockup 2' },
+                    { type: 'image', src: 'MacBook Pro 16_ - 3.png', alt: 'Donut design mockup 3' },
+                    { type: 'image', src: 'MacBook Pro 16_ - 4.png', alt: 'Donut design mockup 4' },
+                    { type: 'image', src: 'MacBook Pro 16_ - 5.png', alt: 'Donut design mockup 5' },
+                    { type: 'video', src: 'WhatsApp Video 2026-06-17 at 20.31.29.mp4', alt: 'Proof of work video' }
+                ]
+            },
+            dotkey: {
+                title: 'DOT & KEY Skincare',
+                subtitle: 'Browse six iPhone mockups and the DOT & KEY proof video side by side.',
+                items: [
+                    { type: 'image', src: 'iPhone 17 - 1.png', alt: 'DOT & KEY mockup 1' },
+                    { type: 'image', src: 'iPhone 17 - 2.png', alt: 'DOT & KEY mockup 2' },
+                    { type: 'image', src: 'iPhone 17 - 3.png', alt: 'DOT & KEY mockup 3' },
+                    { type: 'image', src: 'iPhone 17 - 4.png', alt: 'DOT & KEY mockup 4' },
+                    { type: 'image', src: 'iPhone 17 - 5.png', alt: 'DOT & KEY mockup 5' },
+                    { type: 'image', src: 'iPhone 17 - 6 (2).png', alt: 'DOT & KEY mockup 6' },
+                    { type: 'video', src: 'WhatsApp Video 2026-06-17 at 20.25.33.mp4', alt: 'DOT & KEY proof video' }
+                ]
+            },
+            agentflow: {
+                title: 'AGENT FLOW Website',
+                subtitle: 'Browse screenshot assets and visit the live Agent Flow demo.',
+                link: 'https://gregarious-parfait-8f8d6b.netlify.app/',
+                items: [
+                    { type: 'image', src: 'Screenshot 2026-06-17 203912.png', alt: 'Agent Flow screenshot 1' },
+                    { type: 'image', src: 'Screenshot 2026-06-17 203943.png', alt: 'Agent Flow screenshot 2' },
+                    { type: 'image', src: 'Screenshot 2026-06-17 204003.png', alt: 'Agent Flow screenshot 3' },
+                    { type: 'image', src: 'Screenshot 2026-06-17 204017.png', alt: 'Agent Flow screenshot 4' },
+                    { type: 'image', src: 'Screenshot 2026-06-17 204030.png', alt: 'Agent Flow screenshot 5' },
+                    { type: 'image', src: 'Screenshot 2026-06-17 204049.png', alt: 'Agent Flow screenshot 6' },
+                    { type: 'image', src: 'Screenshot 2026-06-17 204111.png', alt: 'Agent Flow screenshot 7' },
+                    { type: 'image', src: 'Screenshot 2026-06-17 204126.png', alt: 'Agent Flow screenshot 8' }
+                ]
+            },
+            aiml: {
+                title: 'AI/ML Portfolio',
+                subtitle: 'Browse screenshot assets and visit the live AI/ML portfolio demo.',
+                link: 'https://bulbulmalik-portfolio.vercel.app/',
+                items: [
+                    { type: 'image', src: 'Screenshot 2026-06-18 080951.png', alt: 'AI/ML screenshot 1' },
+                    { type: 'image', src: 'Screenshot 2026-06-18 081040.png', alt: 'AI/ML screenshot 2' },
+                    { type: 'image', src: 'Screenshot 2026-06-18 081049.png', alt: 'AI/ML screenshot 3' },
+                    { type: 'image', src: 'Screenshot 2026-06-18 081059.png', alt: 'AI/ML screenshot 4' },
+                    { type: 'image', src: 'Screenshot 2026-06-18 081108.png', alt: 'AI/ML screenshot 5' },
+                    { type: 'image', src: 'Screenshot 2026-06-18 081117.png', alt: 'AI/ML screenshot 6' },
+                    { type: 'image', src: 'Screenshot 2026-06-18 081129.png', alt: 'AI/ML screenshot 7' },
+                    { type: 'image', src: 'Screenshot 2026-06-18 081140.png', alt: 'AI/ML screenshot 8' },
+                    { type: 'image', src: 'Screenshot 2026-06-18 081146.png', alt: 'AI/ML screenshot 9' },
+                    { type: 'image', src: 'Screenshot 2026-06-18 081159.png', alt: 'AI/ML screenshot 10' },
+                    { type: 'image', src: 'Screenshot 2026-06-18 081207.png', alt: 'AI/ML screenshot 11' }
+                ]
+            }
+        };
+
+        const modal = document.getElementById('galleryModal');
+        const modalClose = document.getElementById('galleryClose');
+        const galleryThumbs = document.getElementById('galleryThumbs');
+        const galleryViewer = document.getElementById('galleryViewer');
+        const galleryTitle = document.getElementById('galleryTitle');
+        const gallerySubtitle = document.querySelector('.modal-header p');
+        const galleryLink = document.getElementById('galleryLink');
+        let activeIndex = 0;
+        let currentGallery = galleries.donut;
+
+        function renderGallery() {
+            galleryThumbs.innerHTML = '';
+
+            currentGallery.items.forEach((item, index) => {
+                const thumbButton = document.createElement('button');
+                thumbButton.type = 'button';
+                thumbButton.className = 'gallery-thumb' + (index === activeIndex ? ' active' : '');
+                if (item.type === 'video') thumbButton.classList.add('video');
+
+                const thumbImage = document.createElement('img');
+                thumbImage.src = item.type === 'video' ? currentGallery.items[Math.max(0, currentGallery.items.length - 2)].src : item.src;
+                thumbImage.alt = item.alt;
+                thumbButton.appendChild(thumbImage);
+
+                thumbButton.addEventListener('click', () => {
+                    activeIndex = index;
+                    updateMedia();
+                    document.querySelectorAll('.gallery-thumb').forEach((thumb, thumbIndex) => {
+                        thumb.classList.toggle('active', thumbIndex === activeIndex);
+                    });
+                });
+
+                galleryThumbs.appendChild(thumbButton);
+            });
+        }
+
+        function updateMedia() {
+            const item = currentGallery.items[activeIndex];
+            galleryViewer.innerHTML = '';
+
+            if (item.type === 'video') {
+                const videoEl = document.createElement('video');
+                videoEl.className = 'gallery-video';
+                videoEl.src = item.src;
+                videoEl.controls = true;
+                videoEl.autoplay = false;
+                videoEl.playsInline = true;
+                videoEl.preload = 'metadata';
+                videoEl.setAttribute('aria-label', item.alt);
+                galleryViewer.appendChild(videoEl);
+            } else {
+                const imgEl = document.createElement('img');
+                imgEl.className = 'gallery-media';
+                imgEl.src = item.src;
+                imgEl.alt = item.alt;
+                galleryViewer.appendChild(imgEl);
+            }
+        }
+
+        function openGallery(galleryKey) {
+            currentGallery = galleries[galleryKey] || galleries.donut;
+            activeIndex = 0;
+            galleryTitle.textContent = currentGallery.title;
+            gallerySubtitle.textContent = currentGallery.subtitle;
+            if (currentGallery.link) {
+                galleryLink.href = currentGallery.link;
+                galleryLink.style.display = 'inline-flex';
+            } else {
+                galleryLink.href = '#';
+                galleryLink.style.display = 'none';
+            }
+            renderGallery();
+            updateMedia();
+            modal.classList.add('active');
+            modal.setAttribute('aria-hidden', 'false');
+        }
+
+        function closeGallery() {
+            modal.classList.remove('active');
+            modal.setAttribute('aria-hidden', 'true');
+            galleryViewer.innerHTML = '';
+        }
+
+        document.querySelectorAll('[data-gallery]').forEach(el => {
+            const galleryKey = el.getAttribute('data-gallery');
+            el.addEventListener('click', () => openGallery(galleryKey));
+        });
+
+        modalClose.addEventListener('click', closeGallery);
+        modal.addEventListener('click', event => {
+            if (event.target === modal) closeGallery();
+        });
+
+        document.addEventListener('keydown', event => {
+            if (event.key === 'Escape' && modal.classList.contains('active')) {
+                closeGallery();
+            }
+        });
+    </script>
+</body>
+</html>
